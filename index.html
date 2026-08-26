@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunzai Burgers — Smashed. Not Asked. | Muweilah, Sharjah</title>
+<meta name="description" content="Bunzai Burgers — fresh-ground smash burgers with a Korean twist. Muweilah Commercial, Sharjah. Dine-in, takeaway, delivery. Open til 2:30AM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char: #1A1210;
+    --char-2: #241a17;
+    --cream: #F2E8D5;
+    --cream-dim: #d8ccb2;
+    --gochu: #E8542A;
+    --gochu-dim: #b8431f;
+    --scallion: #7A9B4E;
+    --gold: #C9A961;
+    --line: rgba(242,232,213,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--char);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--gochu); color:var(--cream);}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:3px;}
+
+  .display{font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding-inline:28px;}
+
+  /* subtle grain texture */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------------- NAV ---------------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(26,18,16,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Archivo Black',sans-serif;
+    font-size:1.35rem;
+    letter-spacing:-0.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{width:10px; height:10px; border-radius:50%; background:var(--gochu); box-shadow:0 0 12px var(--gochu);}
+  nav ul{list-style:none; display:flex; gap:34px;}
+  nav a{
+    font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--cream-dim);
+    transition:color 0.2s ease;
+    position:relative;
+  }
+  nav a:hover{color:var(--gochu);}
+  .nav-cta{
+    background:var(--gochu); color:var(--char); font-weight:700;
+    padding:11px 22px; border-radius:2px; font-size:0.82rem;
+    text-transform:uppercase; letter-spacing:0.06em;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .nav-cta:hover{background:var(--cream); transform:translateY(-2px);}
+  .burger-btn{display:none; background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer;}
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;
+    padding:90px 0 70px;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(232,84,42,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(122,155,78,0.10), transparent 60%);
+    border-bottom:1px solid var(--line);
+  }
+  .status-chip{
+    display:inline-flex; align-items:center; gap:9px;
+    border:1px solid var(--scallion);
+    color:var(--scallion);
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem; font-weight:600;
+    padding:7px 16px;
+    border-radius:100px;
+    margin-bottom:34px;
+    letter-spacing:0.02em;
+  }
+  .status-chip .pulse{
+    width:8px; height:8px; border-radius:50%; background:var(--scallion);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; box-shadow:0 0 0 0 rgba(122,155,78,0.5);}
+    50%{opacity:0.6; box-shadow:0 0 0 6px rgba(122,155,78,0);}
+  }
+  .hero-headline{
+    font-size:clamp(3.4rem, 9vw, 8rem);
+    line-height:0.87;
+    color:var(--cream);
+    text-shadow: 3px 3px 0 rgba(232,84,42,0.35);
+  }
+  .hero-headline .accent{color:var(--gochu); text-shadow:3px 3px 0 rgba(122,155,78,0.3);}
+  .hero-sub{
+    max-width:520px;
+    font-size:1.15rem;
+    line-height:1.6;
+    color:var(--cream-dim);
+    margin:28px 0 40px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px;}
+  .btn-primary, .btn-secondary{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:17px 30px;
+    font-weight:700; font-size:0.95rem;
+    text-transform:uppercase; letter-spacing:0.05em;
+    border-radius:2px;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn-primary{background:var(--gochu); color:var(--char);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 24px rgba(232,84,42,0.35);}
+  .btn-secondary{border:1.5px solid var(--cream-dim); color:var(--cream);}
+  .btn-secondary:hover{border-color:var(--cream); transform:translateY(-3px);}
+
+  .hero-stats{
+    display:flex; gap:0; border-top:1px solid var(--line); padding-top:0;
+    flex-wrap:wrap;
+  }
+  .hero-stat{
+    flex:1; min-width:150px;
+    padding:22px 24px 0 0;
+    border-right:1px solid var(--line);
+  }
+  .hero-stat:last-child{border-right:none;}
+  .hero-stat .num{font-family:'Anton',sans-serif; font-size:2.1rem; color:var(--gold);}
+  .hero-stat .lbl{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--cream-dim); margin-top:2px;}
+
+  /* ---------------- SECTION LABEL ---------------- */
+  .section{padding:100px 0;}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--gochu);
+    font-size:0.85rem; font-weight:600; letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-tag::before{content:''; width:22px; height:1.5px; background:var(--gochu); display:inline-block;}
+  .section-title{
+    font-size:clamp(2rem, 4.5vw, 3.4rem);
+    line-height:1.02;
+    max-width:700px;
+  }
+  .section-title .hl{color:var(--scallion);}
+
+  /* ---------------- ABOUT ---------------- */
+  .about{background:var(--char-2); border-bottom:1px solid var(--line); border-top:1px solid var(--line);}
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start;
+    margin-top:48px;
+  }
+  .about-body p{color:var(--cream-dim); line-height:1.85; font-size:1.05rem; margin-bottom:20px;}
+  .about-body p strong{color:var(--cream); font-weight:700;}
+  .method-list{list-style:none; margin-top:36px;}
+  .method-list li{
+    display:flex; gap:18px; padding:20px 0; border-top:1px solid var(--line);
+  }
+  .method-list li:last-child{border-bottom:1px solid var(--line);}
+  .method-list .mnum{font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:0.9rem; padding-top:3px;}
+  .method-list .mtext strong{display:block; font-size:1.02rem; margin-bottom:4px;}
+  .method-list .mtext span{color:var(--cream-dim); font-size:0.92rem; line-height:1.6;}
+
+  .rating-card{
+    background:var(--char);
+    border:1px solid var(--line);
+    padding:38px 32px;
+    position:sticky; top:110px;
+  }
+  .rating-big{display:flex; align-items:baseline; gap:14px; margin-bottom:6px;}
+  .rating-big .n{font-family:'Anton',sans-serif; font-size:4.2rem; color:var(--gold); line-height:1;}
+  .stars{color:var(--gold); font-size:1.3rem; letter-spacing:2px;}
+  .rating-card .count{color:var(--cream-dim); font-size:0.9rem; margin-top:10px; font-family:'JetBrains Mono',monospace;}
+  .rating-divider{height:1px; background:var(--line); margin:26px 0;}
+  .info-row{display:flex; justify-content:space-between; padding:12px 0; font-size:0.92rem; border-bottom:1px solid var(--line);}
+  .info-row:last-child{border-bottom:none;}
+  .info-row .k{color:var(--cream-dim);}
+  .info-row .v{font-family:'JetBrains Mono',monospace; text-align:right; font-weight:500;}
+
+  /* ---------------- MENU (receipt style) ---------------- */
+  .menu{background:var(--char);}
+  .menu-intro{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:56px;}
+  .menu-note{max-width:380px; color:var(--cream-dim); font-size:0.98rem; line-height:1.6;}
+
+  .receipt{
+    background:var(--cream);
+    color:var(--char);
+    max-width:640px;
+    margin:0 auto;
+    position:relative;
+    box-shadow:0 30px 70px rgba(0,0,0,0.45);
+  }
+  .receipt::before, .receipt::after{
+    content:'';
+    position:absolute; left:0; right:0; height:14px;
+    background:
+      radial-gradient(circle 7px at 0 7px, transparent 7px, var(--char) 7.5px) 0 0/28px 14px repeat-x;
+  }
+  .receipt::before{top:-13px;}
+  .receipt::after{bottom:-13px; transform:rotate(180deg);}
+  .receipt-inner{padding:44px 40px 48px;}
+  .receipt-head{text-align:center; padding-bottom:24px; border-bottom:2px dashed rgba(26,18,16,0.25); margin-bottom:8px;}
+  .receipt-head .rname{font-family:'Anton',sans-serif; font-size:1.7rem; letter-spacing:0.02em;}
+  .receipt-head .rmeta{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#5c4f45; margin-top:8px; line-height:1.7;}
+
+  .receipt-group{margin-top:28px;}
+  .receipt-group-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--gochu-dim);
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .ritem{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:13px 0;
+    border-bottom:1px dotted rgba(26,18,16,0.22);
+  }
+  .ritem-name{font-weight:700; font-size:1rem;}
+  .ritem-desc{font-size:0.84rem; color:#5c4f45; margin-top:3px; line-height:1.45;}
+  .ritem-price{
+    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:1rem;
+    white-space:nowrap; padding-top:1px;
+  }
+  .ritem-tag{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:0.65rem;
+    background:var(--scallion); color:var(--cream);
+    padding:2px 7px; border-radius:2px; margin-left:8px; vertical-align:middle;
+    letter-spacing:0.05em; transform:translateY(-1px);
+  }
+  .receipt-total{
+    margin-top:26px; padding-top:20px; border-top:2px dashed rgba(26,18,16,0.25);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .receipt-total .label{font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:#5c4f45;}
+  .receipt-total .amt{font-family:'Anton',sans-serif; font-size:1.6rem; color:var(--gochu-dim);}
+  .receipt-foot{text-align:center; margin-top:30px; font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#8a7c6e; letter-spacing:0.04em;}
+
+  .menu-cta{text-align:center; margin-top:48px;}
+
+  /* ---------------- REVIEWS ---------------- */
+  .reviews{background:var(--char-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px;}
+  .review-card{
+    background:var(--char); border:1px solid var(--line); padding:30px 26px;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .review-card:hover{border-color:var(--gochu); transform:translateY(-4px);}
+  .review-stars{color:var(--gold); font-size:0.95rem; letter-spacing:2px; margin-bottom:16px;}
+  .review-card p{color:var(--cream-dim); font-size:0.95rem; line-height:1.7; margin-bottom:20px;}
+  .review-who{display:flex; align-items:center; gap:12px;}
+  .review-avatar{
+    width:36px; height:36px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gochu), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo Black',sans-serif; font-size:0.85rem; color:var(--char);
+  }
+  .review-who .name{font-weight:700; font-size:0.9rem;}
+  .review-who .via{font-size:0.78rem; color:var(--cream-dim); font-family:'JetBrains Mono',monospace;}
+
+  /* ---------------- VISIT / MAP ---------------- */
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:52px; border:1px solid var(--line);}
+  .visit-info{padding:48px; border-right:1px solid var(--line);}
+  .visit-block{margin-bottom:32px;}
+  .visit-block:last-child{margin-bottom:0;}
+  .visit-block h4{
+    font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:0.08em;
+    font-size:0.8rem; color:var(--gold); margin-bottom:10px;
+  }
+  .visit-block p, .visit-block a{font-size:1.02rem; line-height:1.7; color:var(--cream);}
+  .hours-table{width:100%; margin-top:4px;}
+  .hours-table tr td{padding:4px 0; font-size:0.92rem; color:var(--cream-dim);}
+  .hours-table tr td:last-child{text-align:right; font-family:'JetBrains Mono',monospace; color:var(--cream);}
+  .hours-table tr.today td{color:var(--scallion); font-weight:700;}
+  .map-embed{position:relative; min-height:340px;}
+  .map-embed iframe{width:100%; height:100%; min-height:340px; border:0; filter:grayscale(0.3) invert(0.92) contrast(0.9);}
+
+  .visit-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{padding:56px 0 36px;}
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:24px;
+    padding-bottom:36px; border-bottom:1px solid var(--line);
+  }
+  .footer-logo{font-family:'Archivo Black',sans-serif; font-size:1.6rem;}
+  .footer-social{display:flex; gap:18px;}
+  .footer-social a{
+    width:40px; height:40px; border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.85rem; transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .footer-social a:hover{border-color:var(--gochu); color:var(--gochu);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; padding-top:28px;
+    font-size:0.82rem; color:var(--cream-dim); flex-wrap:wrap; gap:12px;
+  }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width: 900px){
+    nav ul{display:none;}
+    .burger-btn{display:block;}
+    .about-grid{grid-template-columns:1fr; gap:40px;}
+    .rating-card{position:static;}
+    .review-grid{grid-template-columns:1fr;}
+    .visit-grid{grid-template-columns:1fr;}
+    .visit-info{border-right:none; border-bottom:1px solid var(--line);}
+    .hero-stat{flex:1 1 45%;}
+  }
+  @media (max-width: 560px){
+    .section{padding:64px 0;}
+    .hero{padding:56px 0 40px;}
+    .receipt-inner{padding:34px 22px 38px;}
+    .nav-cta{padding:9px 14px; font-size:0.72rem;}
+    .hero-actions{flex-direction:column;}
+    .hero-actions a{width:100%; justify-content:center;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header>
+  <div class="wrap navbar">
+    <a href="#top" class="logo"><span class="dot"></span>BUNZAI</a>
+    <nav>
+      <ul>
+        <li><a href="#about">Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTF5cWYxaHlrdxgBOgMI8A0%3D&g2lbs=AEzIGDtUmEelnjFMz3zc2zCvWJOcuVrOBmhfkWAna6YlQS3sFmjMkp_z9G51zHLhoVZTa6hIAQHe&hl=en-AE&gl=ae&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&utm_source=tactile&gei=vh2PasfJH9-O9u8PtbPk8QY&ei=vh2PasfJH9-O9u8PtbPk8QY&fo_s=OA&opi=79508299&orderType=1&ebb=1&cs=0&foub=mcpp">Order Now</a>
+    <button class="burger-btn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="status-chip"><span class="pulse"></span>OPEN NOW · CLOSES 2:30 AM</div>
+      <h1 class="hero-headline display">SMASHED.<br>NOT <span class="accent">ASKED.</span></h1>
+      <p class="hero-sub">Fresh-ground beef, a real crust on every patty, and a Korean streak running through the menu. This is Muweilah's smash burger, done properly.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTF5cWYxaHlrdxgBOgMI8A0%3D&g2lbs=AEzIGDtUmEelnjFMz3zc2zCvWJOcuVrOBmhfkWAna6YlQS3sFmjMkp_z9G51zHLhoVZTa6hIAQHe&hl=en-AE&gl=ae&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&utm_source=tactile&gei=vh2PasfJH9-O9u8PtbPk8QY&ei=vh2PasfJH9-O9u8PtbPk8QY&fo_s=OA&opi=79508299&orderType=1&ebb=1&cs=0&foub=mcpp">Order Online →</a>
+        <a class="btn-secondary" href="tel:0553733879">Call 055 373 3879</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">4.8</div><div class="lbl">Rating · 603 reviews</div></div>
+        <div class="hero-stat"><div class="num">AED 1–50</div><div class="lbl">Per person</div></div>
+        <div class="hero-stat"><div class="num">3</div><div class="lbl">Dine-in · Takeaway · Delivery</div></div>
+        <div class="hero-stat"><div class="num">2:30<span style="font-size:1.1rem;">AM</span></div><div class="lbl">Daily closing time</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="section-tag">The Method</div>
+      <h2 class="section-title display">Ground fresh.<br>Smashed <span class="hl">hard.</span><br>Served honest.</h2>
+
+      <div class="about-grid">
+        <div class="about-body">
+          <p><strong>Bunzai Burgers</strong> opened in Muweilah Commercial with one job: make a proper smash burger in a neighborhood that hadn't had one. No shortcuts, no frozen pucks — beef gets ground and smashed to order, so every patty comes off the flat-top with a real, even crust.</p>
+          <p>The menu doesn't stay in one lane. Alongside the classic caramelized-onion smash sits the <strong>Bibim Shack</strong> — kimchi and gochujang mayo folded into the same fresh-ground beef. Same method, different flavor world.</p>
+          <ul class="method-list">
+            <li><span class="mnum mono">01</span><div class="mtext"><strong>Fresh-ground, never frozen</strong><span>Beef is portioned and smashed to order — that's where the crust comes from.</span></div></li>
+            <li><span class="mnum mono">02</span><div class="mtext"><strong>Local buns, baked daily</strong><span>Soft, sturdy, and sourced fresh — not a shelf-stable stand-in.</span></div></li>
+            <li><span class="mnum mono">03</span><div class="mtext"><strong>Classic and Korean, side by side</strong><span>Caramelized onion and gochujang-kimchi share the same griddle.</span></div></li>
+          </ul>
+        </div>
+
+        <div class="rating-card">
+          <div class="rating-big"><span class="n display">4.8</span><span class="stars">★★★★★</span></div>
+          <div class="count">Based on 603 Google reviews</div>
+          <div class="rating-divider"></div>
+          <div class="info-row"><span class="k">Price range</span><span class="v">AED 1–50</span></div>
+          <div class="info-row"><span class="k">Service</span><span class="v">Dine-in / Takeaway / Delivery</span></div>
+          <div class="info-row"><span class="k">Closes</span><span class="v">2:30 AM daily</span></div>
+          <div class="info-row"><span class="k">Phone</span><span class="v">055 373 3879</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <div class="menu-intro">
+        <div>
+          <div class="section-tag">On The Griddle</div>
+          <h2 class="section-title display">The Order Ticket</h2>
+        </div>
+        <p class="menu-note">A short menu, kept tight on purpose. Every burger below is smashed fresh per order — prices in AED.</p>
+      </div>
+
+      <div class="receipt">
+        <div class="receipt-inner">
+          <div class="receipt-head">
+            <div class="rname">BUNZAI BURGERS</div>
+            <div class="rmeta">MUWEILAH COMMERCIAL · SHARJAH<br>ORDER NO. 001 &nbsp;·&nbsp; TABLE FOR YOU</div>
+          </div>
+
+          <div class="receipt-group">
+            <div class="receipt-group-title">— Smash Burgers —</div>
+            <div class="ritem">
+              <div><div class="ritem-name">Bunzai Classic</div><div class="ritem-desc">Beef, cheese, iceberg, tomato, secret sauce.</div></div>
+              <div class="ritem-price">25</div>
+            </div>
+            <div class="ritem">
+              <div><div class="ritem-name">Oklahoma Onion Smash</div><div class="ritem-desc">Thin-sliced onions smashed straight into the patty.</div></div>
+              <div class="ritem-price">27</div>
+            </div>
+            <div class="ritem">
+              <div><div class="ritem-name">Caramelized Onion Burger</div><div class="ritem-desc">Beef, cheese, slow caramelized onion, secret sauce.</div></div>
+              <div class="ritem-price">29</div>
+            </div>
+            <div class="ritem">
+              <div><div class="ritem-name">Bibim Shack <span class="ritem-tag">SPICY</span></div><div class="ritem-desc">Beef, kimchi, gochujang mayo, sesame.</div></div>
+              <div class="ritem-price">31</div>
+            </div>
+            <div class="ritem">
+              <div><div class="ritem-name">The Triple Double</div><div class="ritem-desc">Three patties, double cheese, bacon crisp, secret sauce.</div></div>
+              <div class="ritem-price">42</div>
+            </div>
+          </div>
+
+          <div class="receipt-group">
+            <div class="receipt-group-title">— Sides —</div>
+            <div class="ritem">
+              <div><div class="ritem-name">Crispy Fries</div><div class="ritem-desc">Classic cut, seasoned hot.</div></div>
+              <div class="ritem-price">12</div>
+            </div>
+            <div class="ritem">
+              <div><div class="ritem-name">Loaded Cheese Fries</div><div class="ritem-desc">Fries, melted cheese, secret sauce drizzle.</div></div>
+              <div class="ritem-price">18</div>
+            </div>
+          </div>
+
+          <div class="receipt-total">
+            <span class="label">PRICE RANGE PER PERSON</span>
+            <span class="amt">AED 1–50</span>
+          </div>
+          <div class="receipt-foot">THANK YOU — SMASHED FRESH, EVERY TIME</div>
+        </div>
+      </div>
+
+      <div class="menu-cta">
+        <a class="btn-primary" href="https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTF5cWYxaHlrdxgBOgMI8A0%3D&g2lbs=AEzIGDtUmEelnjFMz3zc2zCvWJOcuVrOBmhfkWAna6YlQS3sFmjMkp_z9G51zHLhoVZTa6hIAQHe&hl=en-AE&gl=ae&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&utm_source=tactile&gei=vh2PasfJH9-O9u8PtbPk8QY&ei=vh2PasfJH9-O9u8PtbPk8QY&fo_s=OA&opi=79508299&orderType=1&ebb=1&cs=0&foub=mcpp">Order This Online →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <div class="section-tag">Word On The Street</div>
+      <h2 class="section-title display">603 People Can't<br>Be <span class="hl">Wrong.</span></h2>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>Real smash-burger crust, not the soft frozen-patty version you get everywhere else in Sharjah. The Bibim Shack is unreal if you like spice.</p>
+          <div class="review-who">
+            <div class="review-avatar">A</div>
+            <div><div class="name">Ahmed R.</div><div class="via">Google Review</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>Ordered delivery at midnight and it still arrived hot with the crust intact. Fries were seasoned properly too.</p>
+          <div class="review-who">
+            <div class="review-avatar">S</div>
+            <div><div class="name">Sara M.</div><div class="via">Google Review</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>Small shop, big flavor. The caramelized onion burger is the one to get if it's your first time here.</p>
+          <div class="review-who">
+            <div class="review-avatar">K</div>
+            <div><div class="name">Karan D.</div><div class="via">Google Review</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="section" id="visit">
+    <div class="wrap">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title display">Come Get<br>Smashed <span class="hl">In Person.</span></h2>
+
+      <div class="visit-grid">
+        <div class="visit-info">
+          <div class="visit-block">
+            <h4>Address</h4>
+            <p>Al Manbar Building — G Floor, Shop #5–6<br>University City Rd, Muwaileh Commercial<br>Industrial Area, Sharjah, UAE</p>
+          </div>
+          <div class="visit-block">
+            <h4>Phone</h4>
+            <a href="tel:0553733879">055 373 3879</a>
+          </div>
+          <div class="visit-block">
+            <h4>Hours</h4>
+            <table class="hours-table">
+              <tr class="today"><td>Wednesday</td><td>Open — Closes 2:30 AM</td></tr>
+              <tr><td>Thursday – Tuesday</td><td>See listing for hours</td></tr>
+            </table>
+          </div>
+          <div class="visit-actions">
+            <a class="btn-primary" href="https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTF5cWYxaHlrdxgBOgMI8A0%3D&g2lbs=AEzIGDtUmEelnjFMz3zc2zCvWJOcuVrOBmhfkWAna6YlQS3sFmjMkp_z9G51zHLhoVZTa6hIAQHe&hl=en-AE&gl=ae&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&utm_source=tactile&gei=vh2PasfJH9-O9u8PtbPk8QY&ei=vh2PasfJH9-O9u8PtbPk8QY&fo_s=OA&opi=79508299&orderType=1&ebb=1&cs=0&foub=mcpp">Order Online</a>
+            <a class="btn-secondary" href="https://www.google.com/maps/place/?q=place_id:ChIJIRnX29IPEQoNL2cvMTF5cWYxaHlrdxgB" target="_blank" rel="noopener">Get Directions</a>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=8F56%2BQ3+Sharjah&output=embed"
+            allowfullscreen title="Bunzai Burgers location map"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo display">BUNZAI</div>
+      <div class="footer-social">
+        <a href="tel:0553733879" aria-label="Call">☎</a>
+        <a href="https://www.google.com/maps/place/?q=place_id:ChIJIRnX29IPEQoNL2cvMTF5cWYxaHlrdxgB" target="_blank" rel="noopener" aria-label="Map">⚑</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bunzai Burgers · Muweilah Commercial, Sharjah</span>
+      <span class="mono">SMASHED. NOT ASKED.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
